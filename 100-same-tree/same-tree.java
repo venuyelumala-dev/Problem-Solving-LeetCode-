@@ -14,21 +14,21 @@
  * }
  */
 class Solution {
-    public static void inorder(TreeNode z,List<String>l){
+    public static void preorder(TreeNode z,List<String>l){
         if(z==null){
             l.add("null");
             return;
         }
       
         l.add(String.valueOf(z.val));
-          inorder(z.left,l);
-        inorder(z.right,l);
+          preorder(z.left,l);
+        preorder(z.right,l);
     }
     public boolean isSameTree(TreeNode p, TreeNode q) {
         List<String>l1=new ArrayList<>();
         List<String>l2=new ArrayList<>();
-        inorder(p,l1);
-        inorder(q,l2);
+        preorder(p,l1);
+        preorder(q,l2);
     if(l1.equals(l2)){
         return true;
     }
